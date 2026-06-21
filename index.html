@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khatia Manvelishvili — Data Analyst for Growing Businesses</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c27;
+      --card: #1e2333;
+      --border: #2a3048;
+      --accent: #4f8ef7;
+      --accent2: #6ee7b7;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --tag-bg: #1a2540;
+      --tag-text: #7da4f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.65; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(15,17,23,0.93); backdrop-filter: blur(10px); z-index: 100; }
+    nav .inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    nav .logo { font-weight: 700; font-size: 1rem; color: var(--text); }
+    nav .logo span { color: var(--accent); }
+    nav .links { display: flex; gap: 28px; font-size: 0.875rem; }
+    nav .links a { color: var(--muted); }
+    nav .links a:hover { color: var(--text); text-decoration: none; }
+
+    /* AVATAR */
+    .avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, #4f8ef7, #6ee7b7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: #0f1117;
+      margin: 0 auto 24px;
+      border: 3px solid rgba(110,231,183,0.3);
+      box-shadow: 0 0 32px rgba(79,142,247,0.2);
+      flex-shrink: 0;
+    }
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+    @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-left { text-align: center; }
+    .about-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .about-title { font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .about-location { font-size: 0.78rem; color: var(--muted); margin-bottom: 20px; }
+    .about-stat-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .about-stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; }
+    .about-stat .n { font-size: 1.3rem; font-weight: 800; color: var(--accent2); display: block; line-height: 1; }
+    .about-stat .l { font-size: 0.62rem; color: var(--muted); margin-top: 3px; }
+    .about-right p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.75; }
+    .about-right p strong { color: var(--text); }
+    .about-right p em { color: var(--accent2); font-style: normal; }
+    /* CERTS */
+    .cert-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .cert-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px;
+      font-size: 0.75rem;
+    }
+    .cert-badge .cert-icon { font-size: 1.1rem; }
+    .cert-badge .cert-name { font-weight: 700; color: var(--text); display: block; line-height: 1.2; }
+    .cert-badge .cert-issuer { color: var(--muted); font-size: 0.67rem; }
+    /* TIMELINE */
+    .timeline { margin-top: 32px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+    .tl-item { display: flex; gap: 20px; margin-bottom: 24px; position: relative; }
+    .tl-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--card); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; z-index: 1; }
+    .tl-dot.current { border-color: var(--accent2); background: rgba(110,231,183,0.1); }
+    .tl-content { padding-top: 4px; }
+    .tl-role { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .tl-company { font-size: 0.8rem; color: var(--accent); margin-bottom: 2px; }
+    .tl-period { font-size: 0.72rem; color: var(--muted); }
+
+    /* HERO */
+    .hero { padding: 90px 0 70px; text-align: center; }
+    .badge { display: inline-block; background: var(--tag-bg); color: var(--accent2); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 24px; border: 1px solid rgba(110,231,183,0.2); }
+    .hero h1 { font-size: 2.6rem; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto 36px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: #fff; padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.88; text-decoration: none; }
+    .btn-ghost { color: var(--text); padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); transition: border-color 0.15s; }
+    .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* SECTIONS */
+    section { padding: 72px 0; }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .section-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); max-width: 540px; margin-bottom: 48px; }
+
+    /* PROBLEM STRIP */
+    .problem-strip { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 0; }
+    .problem-strip h2 { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-align: center; margin-bottom: 36px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .problems { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .problem-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 20px; }
+    .problem-card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .problem-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .problem-card p strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    /* CASE CARDS */
+    .case-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; margin-bottom: 28px; position: relative; overflow: hidden; }
+    .case-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent); border-radius: 16px 0 0 16px; }
+    .case-card.green::before { background: var(--accent2); }
+    .case-card.purple::before { background: #a78bfa; }
+    .case-card.orange::before { background: #fb923c; }
+    .case-card.teal::before { background: #22d3ee; }
+    .case-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .case-number { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); background: var(--tag-bg); padding: 3px 10px; border-radius: 20px; }
+    .case-card.green .case-number { color: var(--accent2); background: rgba(110,231,183,0.1); }
+    .case-card.purple .case-number { color: #a78bfa; background: rgba(167,139,250,0.1); }
+    .case-card.orange .case-number { color: #fb923c; background: rgba(251,146,60,0.1); }
+    .case-card.teal .case-number { color: #22d3ee; background: rgba(34,211,238,0.1); }
+    .case-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; font-weight: 600; background: var(--tag-bg); color: var(--tag-text); padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(79,142,247,0.15); }
+    .case-card h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .case-problem { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .case-problem strong { color: var(--text); }
+    .case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 600px) { .case-body { grid-template-columns: 1fr; } }
+    .case-section-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 12px; }
+    .case-solution ul { list-style: none; padding: 0; }
+    .case-solution ul li { font-size: 0.9rem; color: var(--muted); padding: 5px 0; padding-left: 18px; position: relative; }
+    .case-solution ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.85rem; }
+    .results { display: flex; flex-direction: column; gap: 12px; }
+    .result-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .result-item .result-value { font-size: 1.4rem; font-weight: 800; color: var(--accent2); line-height: 1; margin-bottom: 4px; }
+    .result-item .result-label { font-size: 0.82rem; color: var(--muted); }
+
+    /* ─── PIPELINE ANIMATION ─── */
+    .pipeline-demo {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+      overflow: hidden;
+    }
+    .pipeline-demo-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 20px; text-align: center; }
+    .pipeline-stages { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+    .p-stage { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .p-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      min-width: 90px;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .p-box.active { border-color: var(--accent); box-shadow: 0 0 16px rgba(79,142,247,0.25); }
+    .p-box.done { border-color: var(--accent2); box-shadow: 0 0 10px rgba(110,231,183,0.15); }
+    .p-box .p-icon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+    .p-box .p-label { font-size: 0.68rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+    .p-box .p-sublabel { font-size: 0.6rem; color: var(--muted); opacity: 0.6; }
+    .p-arrow { width: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden; }
+    .p-arrow-line { height: 2px; width: 100%; background: var(--border); position: relative; }
+    .p-arrow-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      position: absolute; top: 50%; transform: translateY(-50%);
+      left: -10px;
+      opacity: 0;
+    }
+    .p-arrow-dot.running {
+      animation: dotSlide 1.2s linear infinite;
+    }
+    @keyframes dotSlide {
+      0% { left: -10px; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: calc(100% + 4px); opacity: 0; }
+    }
+    .pipeline-status {
+      margin-top: 18px;
+      display: flex; align-items: center; gap: 12px; justify-content: center;
+      flex-wrap: wrap;
+    }
+    .status-text { font-size: 0.8rem; color: var(--muted); }
+    .status-text strong { color: var(--text); }
+    .run-btn {
+      background: var(--accent); color: #fff;
+      border: none; cursor: pointer;
+      font-size: 0.78rem; font-weight: 700;
+      padding: 7px 16px; border-radius: 6px;
+      transition: opacity 0.15s;
+    }
+    .run-btn:hover { opacity: 0.85; }
+    .run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* mini email preview */
+    .email-preview {
+      margin-top: 20px;
+      background: #1a1f2e;
+      border: 1px solid #2a3048;
+      border-radius: 10px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .email-preview.visible { opacity: 1; transform: translateY(0); }
+    .email-header { background: #141828; padding: 10px 14px; border-bottom: 1px solid #2a3048; display: flex; align-items: center; gap: 8px; }
+    .email-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .email-subject { font-size: 0.75rem; color: var(--muted); margin-left: 4px; }
+    .email-subject strong { color: var(--text); }
+    .email-body { padding: 14px; }
+    .email-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .email-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 10px; border-bottom: 1px solid var(--border); }
+    .email-table td { padding: 5px 10px; color: var(--text); }
+    .email-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .pos-val { color: #6ee7b7; font-weight: 700; }
+    .neg-val { color: #f87171; font-weight: 700; }
+
+    /* ─── GOOGLE SHEETS CALCULATOR ─── */
+    .sheets-demo {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sheets-titlebar {
+      background: #1a2133;
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheets-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .sheets-name { font-size: 0.8rem; color: var(--muted); margin-left: 8px; }
+    .sheets-name strong { color: var(--text); }
+    .sheets-tabs {
+      display: flex; gap: 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .sheets-tab {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 7px 14px;
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sheets-tab.active { background: var(--card); color: var(--text); border-bottom: 2px solid #34a853; }
+    .sheets-table-wrap { overflow-x: auto; }
+    .sheets-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .sheets-table th {
+      background: #141828; color: var(--muted);
+      font-weight: 600; text-align: center;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      min-width: 40px;
+    }
+    .sheets-table td {
+      border: 1px solid #222840;
+      padding: 5px 10px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .sheets-table td.row-num { background: #141828; color: var(--muted); text-align: center; font-size: 0.68rem; }
+    .sheets-table td.cat { color: var(--muted); font-size: 0.75rem; }
+    .sheets-table td.header-row { background: #141828; font-weight: 700; color: var(--muted); font-size: 0.7rem; }
+    .sheets-table td.live { background: rgba(52,168,83,0.08); }
+    .sheets-table td.formula { background: rgba(66,133,244,0.08); color: var(--accent2); font-weight: 700; }
+    .sheets-table td.negative { background: rgba(234,67,53,0.1); color: #f87171; font-weight: 700; }
+    .sheets-table input[type=range] {
+      width: 70px; accent-color: #4f8ef7;
+      vertical-align: middle; cursor: pointer;
+    }
+    .discount-input {
+      background: rgba(79,142,247,0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 6px;
+      width: 50px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    .discount-input:focus { outline: none; }
+    .formula-hint { font-size: 0.68rem; color: var(--muted); padding: 8px 14px; border-top: 1px solid var(--border); font-style: italic; }
+
+    /* ─── POWER BI MOCK ─── */
+    .pbi-demo {
+      margin-top: 32px;
+      background: #1a1f2e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .pbi-header {
+      background: #141828;
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .pbi-title { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .pbi-date { font-size: 0.72rem; color: var(--muted); }
+    .pbi-body { padding: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .pbi-body { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .kpi-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 1.3rem; font-weight: 800; color: var(--text); line-height: 1; }
+    .kpi-delta { font-size: 0.68rem; margin-top: 4px; }
+    .kpi-delta.up { color: #6ee7b7; }
+    .kpi-delta.down { color: #f87171; }
+    .pbi-charts { padding: 0 16px 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .pbi-charts { grid-template-columns: 1fr; } }
+    .pbi-chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .chart-title { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+    /* bar chart */
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 90px; }
+    .bar-group { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+    .bar-wrap { display: flex; align-items: flex-end; gap: 2px; height: 75px; }
+    .bar { width: 10px; border-radius: 3px 3px 0 0; transition: height 0.5s ease; }
+    .bar.actual { background: var(--accent); }
+    .bar.budget { background: rgba(79,142,247,0.3); }
+    .bar-label { font-size: 0.55rem; color: var(--muted); }
+    /* donut */
+    .donut-wrap { display: flex; align-items: center; gap: 14px; }
+    .donut-legend { flex: 1; }
+    .legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .legend-label { font-size: 0.68rem; color: var(--muted); }
+    .legend-val { font-size: 0.68rem; color: var(--text); font-weight: 700; margin-left: auto; }
+    /* trend line (SVG) */
+    .trend-svg { width: 100%; height: 70px; }
+    .pbi-footer { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap; }
+    .pbi-filter { font-size: 0.68rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; color: var(--muted); }
+    .pbi-filter.selected { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── PAYROLL DEMO ─── */
+    .payroll-demo {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .payroll-demo .sheets-titlebar { background: #1a2133; }
+    .payroll-table-wrap { overflow-x: auto; }
+    .payroll-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    .payroll-table th { background: #0d5c2e; color: #6ee7b7; font-weight: 700; padding: 7px 12px; border: 1px solid #1a3d28; text-align: left; white-space: nowrap; }
+    .payroll-table th.col-num { background: #141828; color: var(--muted); text-align: center; }
+    .payroll-table td { padding: 6px 12px; border: 1px solid #222840; color: var(--text); white-space: nowrap; }
+    .payroll-table td.row-num { background: #141828; color: var(--muted); text-align: center; }
+    .payroll-table td.formula-cell { color: var(--accent2); background: rgba(110,231,183,0.05); font-weight: 600; }
+    .payroll-table td.warn { color: #fb923c; background: rgba(251,146,60,0.08); }
+    .payroll-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .payroll-hint { font-size: 0.68rem; color: var(--muted); padding: 8px 14px; border-top: 1px solid var(--border); font-style: italic; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .skill-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .skill-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-section { background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(110,231,183,0.05)); border: 1px solid var(--border); border-radius: 20px; padding: 60px 40px; text-align: center; }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .cta-section p { color: var(--muted); margin-bottom: 32px; font-size: 1rem; }
+    .contact-chips { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .chip { background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: 10px 20px; font-size: 0.875rem; font-weight: 500; color: var(--text); transition: border-color 0.15s; }
+    .chip:hover { border-color: var(--accent); text-decoration: none; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.9rem; }
+      .case-card { padding: 24px; }
+      .cta-section { padding: 40px 24px; }
+      .problems { grid-template-columns: 1fr; }
+      .nav-contact { display: none; }
+    }
+
+    /* Chrome rendering fix */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    * { min-width: 0; }
+
+    /* Language switcher */
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.72rem; font-weight: 700;
+      border-radius: 6px; padding: 5px 10px; cursor: pointer;
+      letter-spacing: 0.05em; transition: all 0.15s;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+    .lang-btn .active-lang { color: var(--accent); }
+    body.ka .en-text { display: none; }
+    body:not(.ka) .ka-text { display: none; }
+
+    /* Top contact strip */
+    .top-strip {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 7px 0; font-size: 0.75rem; color: var(--muted);
+    }
+    .top-strip .inner {
+      max-width: 900px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 20px;
+    }
+    .top-strip a { color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .top-strip a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Nav full name */
+    .logo-full { font-weight: 800; font-size: 0.92rem; color: var(--text); white-space: nowrap; }
+    .logo-full span { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- TOP CONTACT STRIP -->
+<div class="top-strip">
+  <div class="inner">
+    <a href="mailto:khatia.manvelishvili@iset.ge">✉ khatia.manvelishvili@iset.ge</a>
+    <a href="tel:+995598312118">📞 +995 598 31-21-18</a>
+  </div>
+</div>
+
+<nav>
+  <div class="inner">
+    <div class="logo-full">Khatia Manvelishvili<span>.</span></div>
+    <div class="links" style="align-items:center;">
+      <a href="#about"><span class="en-text">About</span><span class="ka-text">ჩემ შესახებ</span></a>
+      <a href="#cases"><span class="en-text">Work</span><span class="ka-text">სამუშაოები</span></a>
+      <a href="#skills"><span class="en-text">Skills</span><span class="ka-text">უნარები</span></a>
+      <a href="#contact"><span class="en-text">Contact</span><span class="ka-text">კონტაქტი</span></a>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+        <span class="active-lang" id="langActive">EN</span> / <span id="langOther">ქა</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <div class="avatar">KM</div>
+    <div class="badge">
+      <span class="en-text">Available for Freelance · Tbilisi, Georgia</span>
+      <span class="ka-text">ხელმისაწვდომია ფრილანსისთვის · თბილისი, საქართველო</span>
+    </div>
+    <h1>
+      <span class="en-text">Hi, I'm Khatia — I make your data <em>actually useful</em></span>
+      <span class="ka-text">გამარჯობა, მე ვარ ხათია — ვქმნი თქვენი <em>მონაცემებით სარგებელს</em></span>
+    </h1>
+    <p>
+      <span class="en-text">I'm a data analyst with a financial management background. I've spent years in real businesses — hotels, e-commerce, hospitality — so I know what questions actually matter, not just how to build a chart.</span>
+      <span class="ka-text">მე ვარ მონაცემთა ანალიტიკოსი ფინანსური მენეჯმენტის გამოცდილებით. წლები გავატარე რეალურ ბიზნესებში — სასტუმრო, ელ-კომერცია, სტუმართმოყვარეობა — ამიტომ ვიცი რა კითხვები მართლა მნიშვნელოვანია.</span>
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn-primary">
+        <span class="en-text">Let's talk about your problem</span>
+        <span class="ka-text">ვისაუბროთ პრობლემაზე</span>
+      </a>
+      <a href="#about" class="btn-ghost">
+        <span class="en-text">More about me</span>
+        <span class="ka-text">ჩემ შესახებ</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="problem-strip">
+  <div class="container">
+    <h2>
+      <span class="en-text">Sound familiar?</span>
+      <span class="ka-text">ნაცნობია?</span>
+    </h2>
+    <div class="problems">
+      <div class="problem-card">
+        <div class="icon">⏰</div>
+        <p>
+          <strong class="en-text">Hours lost every morning</strong>
+          <strong class="ka-text">დაკარგული საათები ყოველ დილას</strong>
+          <span class="en-text"> pulling numbers manually from Shopify, spreadsheets, and five other places just to build today's report.</span>
+          <span class="ka-text"> — ხელით კრებთ ციფრებს სხვადასხვა წყაროდან, რომ დღევანდელი ანგარიში შეადგინოთ.</span>
+        </p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📊</div>
+        <p>
+          <strong class="en-text">Dashboards nobody opens</strong>
+          <strong class="ka-text">დაშბორდები, რომელს არავინ ხსნის</strong>
+          <span class="en-text"> because they're too slow, too complicated, or don't answer the question that actually matters.</span>
+          <span class="ka-text"> — ძალიან ნელია, ძალიან რთულია, ან უბრალოდ არ პასუხობს იმ კითხვას, რაც მნიშვნელოვანია.</span>
+        </p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🤷</div>
+        <p>
+          <strong class="en-text">"Why did sales drop?"</strong>
+          <strong class="ka-text">„რატომ დაეცა გაყიდვები?"</strong>
+          <span class="en-text"> — and nobody can pinpoint the cause because the data is siloed and unclean.</span>
+          <span class="ka-text"> — და არავინ ახერხებს მიზეზის პოვნას, რადგან მონაცემები განცალკევებული და გაუწმენდავია.</span>
+        </p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🧮</div>
+        <p>
+          <strong class="en-text">Pricing decisions made by gut</strong>
+          <strong class="ka-text">ფასების გადაწყვეტილება ინტუიციით</strong>
+          <span class="en-text"> because there's no quick way to model how a discount hits your margin.</span>
+          <span class="ka-text"> — რადგან სწრაფი მეთოდი არ არის, რომ დაინახოთ, რას უზამს ფასდაკლება მარჟას.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="container">
+  <section id="about">
+    <div class="about-grid">
+
+      <!-- LEFT: photo + stats + certs -->
+      <div class="about-left">
+        <div class="avatar" style="width:100px;height:100px;font-size:2.2rem;margin-bottom:16px;">KM</div>
+        <div class="about-name">Khatia Manvelishvili</div>
+        <div class="about-title">Data Analytics Specialist</div>
+        <div class="about-location">📍 Tbilisi, Georgia · Remote-friendly</div>
+
+        <div class="about-stat-row">
+          <div class="about-stat"><span class="n">5+</span><div class="l">years in<br/>finance & data</div></div>
+          <div class="about-stat"><span class="n">3</span><div class="l">industries:<br/>hotel, ecomm, ops</div></div>
+          <div class="about-stat"><span class="n">3</span><div class="l">professional<br/>certifications</div></div>
+        </div>
+
+        <div class="cert-row" style="justify-content:center;">
+          <div class="cert-badge">
+            <div class="cert-icon">🏅</div>
+            <div>
+              <span class="cert-name">Power BI Associate</span>
+              <span class="cert-issuer">Microsoft · 2024</span>
+            </div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon">🏅</div>
+            <div>
+              <span class="cert-name">CFM</span>
+              <span class="cert-issuer">Free Univ. Tbilisi · 2023</span>
+            </div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon">🏅</div>
+            <div>
+              <span class="cert-name">Data Analytics Eng.</span>
+              <span class="cert-issuer">EPAM · 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: story + timeline -->
+      <div class="about-right">
+        <p>I started my career in finance — not in tech. For three years I was a <strong>Financial Manager at Episode Tbilisi — a 118-room hotel</strong>, running P&L reports, managing payroll for 40+ staff, reconciling accounts, and preparing financial statements every month. I owned the numbers, not just reported them.</p>
+
+        <p>What I noticed was that the most valuable hours of my day weren't spent on accounting — they were spent <em>building models and tools that helped other people make better decisions</em>. Pricing calculators, occupancy forecasts, budget trackers. People came to me with a question and left with a system. That's when I realised data work was where I should focus.</p>
+
+        <p>I retrained, got certified, and moved into a Data Analyst role at a fast-growing e-commerce company where I now <strong>build automated reporting pipelines across multiple Shopify stores</strong>, design Power BI dashboards used by the whole team daily, and keep the data infrastructure running without anyone having to ask.</p>
+
+        <p>The reason clients trust me isn't just technical skill — it's that <strong>I've sat in the role of the person reading the report</strong>. I know what a manager actually needs to see at 8am, what a CFO asks in a review meeting, and what a floor team needs on a screen to take action right now. I build tools for those people, not for myself.</p>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot current">💼</div>
+            <div class="tl-content">
+              <div class="tl-role">Data Analyst</div>
+              <div class="tl-company">E-commerce / Shopify (Multi-store)</div>
+              <div class="tl-period">January 2025 — Present · Tbilisi</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏨</div>
+            <div class="tl-content">
+              <div class="tl-role">Financial Manager</div>
+              <div class="tl-company">Hospitality / Hotel & Restaurant</div>
+              <div class="tl-period">August 2021 — September 2024 · Tbilisi</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">📒</div>
+            <div class="tl-content">
+              <div class="tl-role">Financial Accountant</div>
+              <div class="tl-company">E-commerce startup</div>
+              <div class="tl-period">February 2021 — June 2021 · Tbilisi</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🎓</div>
+            <div class="tl-content">
+              <div class="tl-role">BSc Business & Economics</div>
+              <div class="tl-company">ISET — International School of Economics</div>
+              <div class="tl-period">2018 — 2022 · Tbilisi</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">✈️</div>
+            <div class="tl-content">
+              <div class="tl-role">Exchange Student (FLEX Program)</div>
+              <div class="tl-company">Otsego High School, Michigan, USA</div>
+              <div class="tl-period">2017 — 2018</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<hr class="divider" />
+
+<!-- CASE STUDIES -->
+<div class="container">
+  <section id="cases">
+    <div class="section-label">Case Studies</div>
+    <div class="section-title">Problems I've solved</div>
+    <p class="section-sub">Real work from real businesses — structured as the problem I was given, what I built, and what changed.</p>
+
+    <!-- CASE 1: Automated Pipeline -->
+    <div class="case-card">
+      <div class="case-meta">
+        <span class="case-number">Case 01</span>
+        <div class="case-tags">
+          <span class="tag">Python</span><span class="tag">Shopify API</span><span class="tag">Power Query</span><span class="tag">Excel</span><span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+      <h3>Automated daily sales report — across 5 Shopify stores</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> A fast-growing consumer brand operated five separate Shopify stores — direct retail, pop-up locations, wholesale, vending, and B2B. Every morning, someone manually pulled orders from each store, categorized products, combined the data, and built an Excel report. It took hours, was error-prone, and nobody was confident the numbers were right.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I built</div>
+          <ul>
+            <li>Fully automated pipeline — runs at midnight, zero manual steps</li>
+            <li>Pulls all orders from 5 stores via Shopify API, detects sales channel automatically</li>
+            <li>Maps every SKU to a category, calculates revenue and COGS</li>
+            <li>Generates a multi-sheet YTD Excel workbook — one sheet per month</li>
+            <li>Emails the report with a financial summary table to all stakeholders by 00:15</li>
+            <li>Self-healing: auto-detects and backfills missing data; sends alert on failure</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">The outcome</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">0 min</div><div class="result-label">Manual work per day (was 2–3 hours)</div></div>
+            <div class="result-item"><div class="result-value">5 stores</div><div class="result-label">Consolidated automatically every night</div></div>
+            <div class="result-item"><div class="result-value">In inbox</div><div class="result-label">Full YTD report before team starts the day</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIPELINE ANIMATION -->
+      <div class="pipeline-demo">
+        <div class="pipeline-demo-title">Live demo — watch the pipeline run</div>
+        <div class="pipeline-stages" id="pipelineStages">
+          <!-- stores -->
+          <div class="p-stage">
+            <div class="p-box" id="ps0">
+              <span class="p-icon">🛒</span>
+              <div class="p-label">5 Shopify<br/>Stores</div>
+            </div>
+            <div class="p-arrow"><div class="p-arrow-line"><div class="p-arrow-dot" id="dot0"></div></div></div>
+          </div>
+          <div class="p-stage">
+            <div class="p-box" id="ps1">
+              <span class="p-icon">⬇️</span>
+              <div class="p-label">Fetch<br/>Orders</div>
+              <div class="p-sublabel">Shopify API</div>
+            </div>
+            <div class="p-arrow"><div class="p-arrow-line"><div class="p-arrow-dot" id="dot1"></div></div></div>
+          </div>
+          <div class="p-stage">
+            <div class="p-box" id="ps2">
+              <span class="p-icon">⚙️</span>
+              <div class="p-label">Map &<br/>Transform</div>
+              <div class="p-sublabel">SKU → Category</div>
+            </div>
+            <div class="p-arrow"><div class="p-arrow-line"><div class="p-arrow-dot" id="dot2"></div></div></div>
+          </div>
+          <div class="p-stage">
+            <div class="p-box" id="ps3">
+              <span class="p-icon">📊</span>
+              <div class="p-label">Build<br/>Excel YTD</div>
+              <div class="p-sublabel">12 sheets</div>
+            </div>
+            <div class="p-arrow"><div class="p-arrow-line"><div class="p-arrow-dot" id="dot3"></div></div></div>
+          </div>
+          <div class="p-stage">
+            <div class="p-box" id="ps4">
+              <span class="p-icon">✉️</span>
+              <div class="p-label">Email<br/>Report</div>
+              <div class="p-sublabel">00:15 AM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-status">
+          <div class="status-text" id="pipelineStatusText"><strong>Ready.</strong> Press Run to simulate the nightly pipeline.</div>
+          <button class="run-btn" id="runBtn" onclick="runPipeline()">▶ Run Pipeline</button>
+        </div>
+
+        <!-- mini email preview -->
+        <div class="email-preview" id="emailPreview">
+          <div class="email-header">
+            <div class="email-dot" style="background:#f87171"></div>
+            <div class="email-dot" style="background:#fbbf24"></div>
+            <div class="email-dot" style="background:#6ee7b7"></div>
+            <div class="email-subject">Subject: <strong>NovaCo YTD Sales Report 2026 — 2026-06-21</strong> · 📎 NovaCo_Sales_Report_2026.xlsx</div>
+          </div>
+          <div class="email-body">
+            <table class="email-table">
+              <thead><tr><th>Business Unit</th><th>Yesterday Sales</th><th>Daily Budget</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Direct Retail</td><td>$ 21,340</td><td>$ 19,000</td><td class="pos-val">+$ 2,340 ✓</td></tr>
+                <tr><td>Café Network</td><td>$ 5,870</td><td>$ 6,200</td><td class="neg-val">−$ 330</td></tr>
+                <tr><td>Wholesale</td><td>$ 8,460</td><td>$ 7,500</td><td class="pos-val">+$ 960 ✓</td></tr>
+                <tr><td><strong>Total</strong></td><td><strong>$ 35,670</strong></td><td><strong>$ 32,700</strong></td><td class="pos-val"><strong>+$ 2,970 ✓</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2: Power BI -->
+    <div class="case-card green">
+      <div class="case-meta">
+        <span class="case-number">Case 02</span>
+        <div class="case-tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">KPI Design</span>
+        </div>
+      </div>
+      <h3>On-demand Power BI dashboard that drives daily action</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> The team had data but no single place to look at it. Managers were making decisions based on last week's numbers or gut feeling. There was no way to quickly answer "how are we doing today?" — let alone know what to do about it.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I built</div>
+          <ul>
+            <li>A Power BI report built around the questions managers actually ask every morning</li>
+            <li>Live KPIs: revenue vs. budget, customer retention, channel performance</li>
+            <li>Designed so any team member can answer their own question without asking anyone</li>
+            <li>Clear visual signals so the right person takes action the same day</li>
+            <li>Connected Shopify + internal systems via Power Query pipeline</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">The outcome</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">Daily</div><div class="result-label">Report opened and acted on every morning</div></div>
+            <div class="result-item"><div class="result-value">Same day</div><div class="result-label">Issues spotted and escalated — not at month-end</div></div>
+            <div class="result-item"><div class="result-value">Self-serve</div><div class="result-label">Managers answer their own data questions</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POWER BI MOCK -->
+      <div class="pbi-demo">
+        <div class="pbi-header">
+          <div class="pbi-title">📊 Sales Performance Dashboard — June 2026</div>
+          <div class="pbi-date">Refreshed: today 08:00 · Certified</div>
+        </div>
+        <div class="pbi-body">
+          <div class="kpi-card">
+            <div class="kpi-label">Revenue MTD</div>
+            <div class="kpi-value">$ 284K</div>
+            <div class="kpi-delta up">▲ 8.4% vs budget</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Orders MTD</div>
+            <div class="kpi-value">3,940</div>
+            <div class="kpi-delta up">▲ 12% vs last month</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Margin</div>
+            <div class="kpi-value">58.3%</div>
+            <div class="kpi-delta down">▼ 1.2pp vs target</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Retention Rate</div>
+            <div class="kpi-value">67%</div>
+            <div class="kpi-delta up">▲ 3pp vs last quarter</div>
+          </div>
+        </div>
+        <div class="pbi-charts">
+          <div class="pbi-chart-box">
+            <div class="chart-title">Daily Revenue vs Budget — June</div>
+            <div class="bar-chart" id="barChart"></div>
+            <div style="display:flex;gap:14px;margin-top:8px;">
+              <span style="font-size:0.6rem;color:var(--muted);display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block"></span>Actual</span>
+              <span style="font-size:0.6rem;color:var(--muted);display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:rgba(79,142,247,0.3);border-radius:2px;display:inline-block"></span>Budget</span>
+            </div>
+          </div>
+          <div class="pbi-chart-box">
+            <div class="chart-title">Revenue by Channel</div>
+            <div class="donut-wrap">
+              <svg width="70" height="70" viewBox="0 0 70 70">
+                <circle cx="35" cy="35" r="28" fill="none" stroke="#1e2333" stroke-width="12"/>
+                <!-- Retail 42% -->
+                <circle cx="35" cy="35" r="28" fill="none" stroke="#4f8ef7" stroke-width="12"
+                  stroke-dasharray="73.8 102" stroke-dashoffset="0" transform="rotate(-90 35 35)"/>
+                <!-- App 23% -->
+                <circle cx="35" cy="35" r="28" fill="none" stroke="#6ee7b7" stroke-width="12"
+                  stroke-dasharray="40.4 135.4" stroke-dashoffset="-73.8" transform="rotate(-90 35 35)"/>
+                <!-- B2B 20% -->
+                <circle cx="35" cy="35" r="28" fill="none" stroke="#a78bfa" stroke-width="12"
+                  stroke-dasharray="35.2 140.6" stroke-dashoffset="-114.2" transform="rotate(-90 35 35)"/>
+                <!-- Other 15% -->
+                <circle cx="35" cy="35" r="28" fill="none" stroke="#fb923c" stroke-width="12"
+                  stroke-dasharray="26.4 149.4" stroke-dashoffset="-149.4" transform="rotate(-90 35 35)"/>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div><span class="legend-label">Retail</span><span class="legend-val">42%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#6ee7b7"></div><span class="legend-label">App</span><span class="legend-val">23%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div><span class="legend-label">B2B</span><span class="legend-val">20%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div><span class="legend-label">Other</span><span class="legend-val">15%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pbi-footer">
+          <div class="pbi-filter selected">All Channels</div>
+          <div class="pbi-filter">Retail</div>
+          <div class="pbi-filter">App</div>
+          <div class="pbi-filter">B2B</div>
+          <div class="pbi-filter">Franchise</div>
+          <div style="margin-left:auto;font-size:0.65rem;color:var(--muted);align-self:center;">Page 1 of 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3: Google Sheets Calculator -->
+    <div class="case-card purple">
+      <div class="case-meta">
+        <span class="case-number">Case 03</span>
+        <div class="case-tags">
+          <span class="tag">Google Sheets</span><span class="tag">Pricing Strategy</span><span class="tag">Margin Modeling</span><span class="tag">What-If Analysis</span>
+        </div>
+      </div>
+      <h3>Pricing and margin calculator — adjust a discount, see the impact instantly</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> Before a promotion or B2B deal, the team had no quick way to know: "if we give a 30% discount on this product, what's left?" Pricing decisions were slow and sometimes discounts were approved that actually lost money.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I built</div>
+          <ul>
+            <li>Google Sheets covering every product category — capsules, coffee, machines</li>
+            <li>Input COGS once; instantly see retail margin, max discount before loss, B2B price</li>
+            <li>Flags products where the proposed discount results in negative margin</li>
+            <li>Used live by the commercial team; updated in minutes when COGS change</li>
+            <li>No finance team needed — commercial runs scenarios themselves</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">The outcome</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">Instant</div><div class="result-label">Margin impact visible before any deal is approved</div></div>
+            <div class="result-item"><div class="result-value">All SKUs</div><div class="result-label">Full catalogue modeled — espresso, tea, juice, machines</div></div>
+            <div class="result-item"><div class="result-value">No errors</div><div class="result-label">Formula-driven — no manual calculation mistakes</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SHEETS DEMO -->
+      <div class="sheets-demo">
+        <div class="sheets-titlebar">
+          <div class="email-dot" style="background:#f87171"></div>
+          <div class="email-dot" style="background:#fbbf24"></div>
+          <div class="email-dot" style="background:#6ee7b7"></div>
+          <div class="sheets-name">📗 <strong>Pricing & Margin Calculator — 2026</strong></div>
+        </div>
+        <div class="sheets-tabs">
+          <div class="sheets-tab">Inputs</div>
+          <div class="sheets-tab active">Espresso Format</div>
+          <div class="sheets-tab">Filtered Coffee</div>
+          <div class="sheets-tab">Tea & Infusions</div>
+          <div class="sheets-tab">Promotions</div>
+        </div>
+        <div class="sheets-table-wrap">
+          <table class="sheets-table" id="sheetsTable">
+            <thead>
+              <tr>
+                <th class="col-num"></th>
+                <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">1</td>
+                <td class="header-row">Category</td>
+                <td class="header-row">Subcategory</td>
+                <td class="header-row">Price/Pack</td>
+                <td class="header-row">Price/Capsule</td>
+                <td class="header-row">Avg COGS</td>
+                <td class="header-row">Base Margin</td>
+                <td class="header-row" style="color:var(--accent);background:rgba(79,142,247,0.08);">Discount %</td>
+                <td class="header-row">Disc. Price</td>
+                <td class="header-row">Margin After Disc.</td>
+              </tr>
+              <tr>
+                <td class="row-num">2</td>
+                <td class="cat">Beverages</td>
+                <td>Standard</td>
+                <td>$ 24.00</td>
+                <td>$ 2.40</td>
+                <td>$ 0.72</td>
+                <td class="formula-cell" id="bm0">70.0%</td>
+                <td class="live"><input class="discount-input" id="disc0" type="number" min="0" max="70" value="30" onchange="calcRow(0)" oninput="calcRow(0)"/></td>
+                <td class="formula-cell" id="dp0">$ 1.68</td>
+                <td class="formula-cell" id="ma0">57.1%</td>
+              </tr>
+              <tr>
+                <td class="row-num">3</td>
+                <td class="cat">Beverages</td>
+                <td>Premium</td>
+                <td>$ 32.00</td>
+                <td>$ 2.67</td>
+                <td>$ 0.68</td>
+                <td class="formula-cell" id="bm1">74.5%</td>
+                <td class="live"><input class="discount-input" id="disc1" type="number" min="0" max="70" value="30" onchange="calcRow(1)" oninput="calcRow(1)"/></td>
+                <td class="formula-cell" id="dp1">$ 1.87</td>
+                <td class="formula-cell" id="ma1">63.6%</td>
+              </tr>
+              <tr>
+                <td class="row-num">4</td>
+                <td class="cat">Snacks</td>
+                <td>Classic</td>
+                <td>$ 18.00</td>
+                <td>$ 1.50</td>
+                <td>$ 0.54</td>
+                <td class="formula-cell" id="bm2">64.0%</td>
+                <td class="live"><input class="discount-input" id="disc2" type="number" min="0" max="70" value="20" onchange="calcRow(2)" oninput="calcRow(2)"/></td>
+                <td class="formula-cell" id="dp2">$ 1.20</td>
+                <td class="formula-cell" id="ma2">55.0%</td>
+              </tr>
+              <tr>
+                <td class="row-num">5</td>
+                <td class="cat">Wellness</td>
+                <td>Original</td>
+                <td>$ 28.00</td>
+                <td>$ 2.33</td>
+                <td>$ 0.48</td>
+                <td class="formula-cell" id="bm3">79.4%</td>
+                <td class="live"><input class="discount-input" id="disc3" type="number" min="0" max="70" value="40" onchange="calcRow(3)" oninput="calcRow(3)"/></td>
+                <td class="formula-cell" id="dp3">$ 1.40</td>
+                <td class="formula-cell" id="ma3">65.7%</td>
+              </tr>
+              <tr>
+                <td class="row-num">6</td>
+                <td class="cat">Cold Drinks</td>
+                <td>Sparkling</td>
+                <td>$ 22.00</td>
+                <td>$ 1.83</td>
+                <td>$ 0.46</td>
+                <td class="formula-cell" id="bm4">74.9%</td>
+                <td class="live"><input class="discount-input" id="disc4" type="number" min="0" max="70" value="50" onchange="calcRow(4)" oninput="calcRow(4)"/></td>
+                <td class="formula-cell" id="dp4">$ 0.92</td>
+                <td class="formula-cell" id="ma4">50.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula-hint">💡 Try changing any Discount % — Discounted Price and Margin After Discount update instantly. Red = negative margin.</div>
+      </div>
+    </div>
+
+    <!-- CASE 4: Payroll -->
+    <div class="case-card teal">
+      <div class="case-meta">
+        <span class="case-number">Case 04</span>
+        <div class="case-tags">
+          <span class="tag">Excel</span><span class="tag">Google Sheets</span><span class="tag">Power Query</span><span class="tag">Payroll</span><span class="tag">HR Automation</span>
+        </div>
+      </div>
+      <h3>Automated payroll sheets — from hours worked to net pay in seconds</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> HR and finance teams spend hours every month manually calculating salaries — checking base pay, hours worked, overtime, bonuses, tax deductions, and net pay for every employee. One formula error means wrong paychecks. One missed row means someone gets paid twice. It's tedious, high-stakes, and 100% automatable.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I build</div>
+          <ul>
+            <li>Payroll workbook: input hours and rate once, get gross pay, tax, deductions, and net pay automatically</li>
+            <li>Handles overtime multipliers, part-time proration, bonuses, and holiday pay</li>
+            <li>Built-in validation — flags missing data, mismatched hours, and budget overruns</li>
+            <li>Summary sheet for finance: total payroll cost by department, month-over-month delta</li>
+            <li>Individual payslip export per employee — ready to send</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">The outcome</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">&lt; 5 min</div><div class="result-label">Monthly payroll run (was half a day)</div></div>
+            <div class="result-item"><div class="result-value">Zero</div><div class="result-label">Manual calculation errors — all formula-driven</div></div>
+            <div class="result-item"><div class="result-value">Any size</div><div class="result-label">Works for 5 or 500 employees — same template</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYROLL DEMO -->
+      <div class="payroll-demo">
+        <div class="sheets-titlebar">
+          <div class="email-dot" style="background:#f87171"></div>
+          <div class="email-dot" style="background:#fbbf24"></div>
+          <div class="email-dot" style="background:#6ee7b7"></div>
+          <div class="sheets-name">📗 <strong>Payroll Sheet — June 2026</strong></div>
+        </div>
+        <div class="payroll-table-wrap">
+          <table class="payroll-table">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th>Employee</th>
+                <th>Dept</th>
+                <th>Base (₾)</th>
+                <th>Hours</th>
+                <th>OT Hrs</th>
+                <th>Bonus (₾)</th>
+                <th>Gross Pay</th>
+                <th>Income Tax</th>
+                <th>Pension</th>
+                <th>Net Pay</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">2</td>
+                <td>Sarah Mitchell</td><td>Sales</td><td>3,400</td><td>168</td><td>14</td><td>400</td>
+                <td class="formula-cell">$ 4,172</td>
+                <td class="formula-cell">$ 625</td>
+                <td class="formula-cell">$ 167</td>
+                <td class="formula-cell">$ 3,380</td>
+                <td style="color:#6ee7b7;font-weight:700;">✓ Ready</td>
+              </tr>
+              <tr>
+                <td class="row-num">3</td>
+                <td>James Okoye</td><td>Ops</td><td>2,900</td><td>176</td><td>0</td><td>0</td>
+                <td class="formula-cell">$ 2,900</td>
+                <td class="formula-cell">$ 435</td>
+                <td class="formula-cell">$ 116</td>
+                <td class="formula-cell">$ 2,349</td>
+                <td style="color:#6ee7b7;font-weight:700;">✓ Ready</td>
+              </tr>
+              <tr>
+                <td class="row-num">4</td>
+                <td>Priya Sharma</td><td>Finance</td><td>4,100</td><td>160</td><td>6</td><td>600</td>
+                <td class="formula-cell">$ 4,869</td>
+                <td class="formula-cell">$ 730</td>
+                <td class="formula-cell">$ 195</td>
+                <td class="formula-cell">$ 3,944</td>
+                <td style="color:#6ee7b7;font-weight:700;">✓ Ready</td>
+              </tr>
+              <tr>
+                <td class="row-num">5</td>
+                <td>Carlos Rivera</td><td>IT</td><td>5,200</td><td>—</td><td>—</td><td>0</td>
+                <td class="formula-cell warn">⚠ Missing hours</td>
+                <td class="formula-cell">—</td>
+                <td class="formula-cell">—</td>
+                <td class="formula-cell">—</td>
+                <td style="color:#fb923c;font-weight:700;">⚠ Incomplete</td>
+              </tr>
+              <tr>
+                <td class="row-num">6</td>
+                <td>Emma Lindqvist</td><td>Marketing</td><td>3,200</td><td>168</td><td>4</td><td>250</td>
+                <td class="formula-cell">$ 3,602</td>
+                <td class="formula-cell">$ 540</td>
+                <td class="formula-cell">$ 144</td>
+                <td class="formula-cell">$ 2,918</td>
+                <td style="color:#6ee7b7;font-weight:700;">✓ Ready</td>
+              </tr>
+              <tr style="background:rgba(255,255,255,0.03);">
+                <td class="row-num"></td>
+                <td colspan="6" style="font-weight:700;color:var(--muted);font-size:0.72rem;">TOTALS (4 complete)</td>
+                <td class="formula-cell" style="font-size:0.9rem;font-weight:800;">$ 15,543</td>
+                <td class="formula-cell">$ 2,330</td>
+                <td class="formula-cell">$ 622</td>
+                <td class="formula-cell" style="font-size:0.9rem;font-weight:800;">$ 12,591</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="payroll-hint">💡 Green cells are formula-calculated. Yellow ⚠ flags missing inputs — no wrong data slips through.</div>
+      </div>
+    </div>
+
+    <!-- CASE 5: Hotel & Restaurant Finance -->
+    <div class="case-card" id="hotelCase" style="border-left: 4px solid #f472b6;">
+      <div class="case-meta">
+        <span class="case-number" style="color:#f472b6;background:rgba(244,114,182,0.1);">Case 05</span>
+        <div class="case-tags">
+          <span class="tag">Excel</span><span class="tag">Google Sheets</span><span class="tag">Financial Reporting</span><span class="tag">Hospitality</span><span class="tag">P&amp;L</span>
+        </div>
+      </div>
+      <h3>Hotel & restaurant financial reporting — from daily ops to monthly P&L</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> Hotels and restaurants generate revenue across multiple departments — rooms, F&B, events, spa — and managers rarely have a clear, consolidated picture of how each one is performing. Monthly financials arrive late, budgets are tracked in disconnected spreadsheets, and variance analysis is done manually. By the time someone spots a problem, it's already next quarter.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I built & managed</div>
+          <ul>
+            <li>Daily and monthly P&L reports covering rooms revenue, F&B, and ancillary income</li>
+            <li>Occupancy, ADR, and RevPAR tracking — key hospitality metrics updated daily</li>
+            <li>Budget vs. actual variance analysis by department — flagged before month-end</li>
+            <li>Accounts payable/receivable reconciliation and payroll coordination across all shifts</li>
+            <li>Quarterly and annual financial statements prepared for management and compliance</li>
+            <li>What-if models: "what does a 10% occupancy drop do to our net margin?"</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">The outcome</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">3 years</div><div class="result-label">Financial Manager in hospitality — full P&L ownership</div></div>
+            <div class="result-item"><div class="result-value">Daily</div><div class="result-label">Revenue tracking across rooms, restaurant &amp; events</div></div>
+            <div class="result-item"><div class="result-value">Zero late</div><div class="result-label">Monthly financial statements delivered on time, every month</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOTEL INTERACTIVE DEMO -->
+      <div class="sheets-demo" style="margin-top:32px;">
+        <div class="sheets-titlebar">
+          <div class="email-dot" style="background:#f87171"></div>
+          <div class="email-dot" style="background:#fbbf24"></div>
+          <div class="email-dot" style="background:#6ee7b7"></div>
+          <div class="sheets-name">📗 <strong>Hotel Revenue Calculator — June 2026</strong></div>
+        </div>
+        <div class="sheets-tabs">
+          <div class="sheets-tab active">RevPAR Model</div>
+          <div class="sheets-tab">F&amp;B Breakdown</div>
+          <div class="sheets-tab">Monthly P&amp;L</div>
+          <div class="sheets-tab">Variance Report</div>
+        </div>
+
+        <!-- INPUTS ROW -->
+        <div style="padding:16px 16px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">Total Rooms</div>
+            <input id="hRooms" type="number" value="85" min="10" max="500" oninput="calcHotel()"
+              style="width:100%;background:transparent;border:none;color:var(--accent);font-size:1.4rem;font-weight:800;outline:none;"/>
+          </div>
+          <div style="background:rgba(79,142,247,0.08);border:1px solid var(--accent);border-radius:8px;padding:12px;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:8px;">Occupancy % ← drag</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="hOcc" type="range" min="20" max="100" value="74" oninput="calcHotel()" style="flex:1;accent-color:var(--accent);"/>
+              <span id="hOccVal" style="color:var(--accent);font-weight:800;min-width:36px;">74%</span>
+            </div>
+          </div>
+          <div style="background:rgba(79,142,247,0.08);border:1px solid var(--accent);border-radius:8px;padding:12px;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:8px;">ADR ($/night) ← drag</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="hADR" type="range" min="50" max="400" value="148" oninput="calcHotel()" style="flex:1;accent-color:var(--accent);"/>
+              <span id="hADRVal" style="color:var(--accent);font-weight:800;min-width:46px;">$148</span>
+            </div>
+          </div>
+          <div style="background:rgba(79,142,247,0.08);border:1px solid var(--accent);border-radius:8px;padding:12px;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:8px;">F&amp;B Spend/Guest ← drag</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="hFB" type="range" min="0" max="120" value="38" oninput="calcHotel()" style="flex:1;accent-color:var(--accent);"/>
+              <span id="hFBVal" style="color:var(--accent);font-weight:800;min-width:38px;">$38</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OUTPUT TABLE -->
+        <div class="sheets-table-wrap">
+          <table class="sheets-table">
+            <thead>
+              <tr>
+                <th></th><th>A — Metric</th><th>B — Formula</th><th>C — Value</th><th>D — Budget</th><th>E — Variance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">2</td>
+                <td style="color:var(--muted);font-size:0.75rem;">Rooms Occupied / night</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=Rooms × Occ%</td>
+                <td class="formula-cell" id="hRoomsOcc">63</td>
+                <td style="color:var(--muted);">65</td>
+                <td class="formula-cell" id="hRoomsOccV" style="color:#f87171;">−2</td>
+              </tr>
+              <tr>
+                <td class="row-num">3</td>
+                <td style="color:var(--muted);font-size:0.75rem;">RevPAR</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=ADR × Occ%</td>
+                <td class="formula-cell" id="hRevPAR">$109.52</td>
+                <td style="color:var(--muted);">$112.00</td>
+                <td class="formula-cell" id="hRevPARV" style="color:#f87171;">−$2.48</td>
+              </tr>
+              <tr>
+                <td class="row-num">4</td>
+                <td style="color:var(--muted);font-size:0.75rem;">Rooms Revenue / month</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=RevPAR × Rooms × 30</td>
+                <td class="formula-cell" id="hRoomRev">$279,216</td>
+                <td style="color:var(--muted);">$285,600</td>
+                <td class="formula-cell" id="hRoomRevV">$0</td>
+              </tr>
+              <tr>
+                <td class="row-num">5</td>
+                <td style="color:var(--muted);font-size:0.75rem;">F&amp;B Revenue / month</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=F&B/guest × Guests × 30</td>
+                <td class="formula-cell" id="hFBRev">$71,820</td>
+                <td style="color:var(--muted);">$68,000</td>
+                <td class="formula-cell" id="hFBRevV" style="color:#6ee7b7;">+$3,820</td>
+              </tr>
+              <tr style="background:rgba(110,231,183,0.05);">
+                <td class="row-num">6</td>
+                <td style="font-weight:700;">Total Monthly Revenue</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=Rooms + F&amp;B</td>
+                <td class="formula-cell" id="hTotal" style="font-size:1rem;font-weight:800;">$351,036</td>
+                <td style="color:var(--muted);">$353,600</td>
+                <td class="formula-cell" id="hTotalV">$0</td>
+              </tr>
+              <tr>
+                <td class="row-num">7</td>
+                <td style="color:var(--muted);font-size:0.75rem;">Operating Costs (est. 62%)</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=Total × 0.62</td>
+                <td class="formula-cell" id="hCosts" style="color:#f87171;">$217,642</td>
+                <td style="color:var(--muted);">—</td>
+                <td>—</td>
+              </tr>
+              <tr style="background:rgba(110,231,183,0.07);">
+                <td class="row-num">8</td>
+                <td style="font-weight:700;">Net Operating Profit</td>
+                <td style="color:var(--muted);font-size:0.7rem;font-style:italic;">=Revenue − Costs</td>
+                <td class="formula-cell" id="hNOP" style="font-size:1rem;font-weight:800;color:#6ee7b7;">$133,394</td>
+                <td style="color:var(--muted);">—</td>
+                <td class="formula-cell" id="hNOPM" style="color:#6ee7b7;">38.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula-hint">💡 Drag Occupancy, ADR, or F&B spend — all revenue, cost and profit figures update instantly. This is the kind of what-if model I build for hotel management teams.</div>
+      </div>
+
+      <!-- MINI P&L TABLE -->
+      <div style="margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Monthly Department P&L Summary</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">Department</th>
+                <th style="text-align:right;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">Revenue</th>
+                <th style="text-align:right;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">Costs</th>
+                <th style="text-align:right;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">Gross Profit</th>
+                <th style="text-align:right;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">Margin</th>
+                <th style="text-align:right;padding:8px 14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);background:var(--card);">vs Budget</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:7px 14px;">🛏 Rooms</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:600;">$279,216</td><td style="text-align:right;padding:7px 14px;color:var(--muted);">$95,340</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:700;">$183,876</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);">65.8%</td><td style="text-align:right;padding:7px 14px;color:#f87171;">−$6,384</td></tr>
+              <tr style="background:rgba(255,255,255,0.02);"><td style="padding:7px 14px;">🍽 Restaurant</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:600;">$52,140</td><td style="text-align:right;padding:7px 14px;color:var(--muted);">$31,284</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:700;">$20,856</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);">40.0%</td><td style="text-align:right;padding:7px 14px;color:#6ee7b7;">+$2,856</td></tr>
+              <tr><td style="padding:7px 14px;">🍹 Bar</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:600;">$19,680</td><td style="text-align:right;padding:7px 14px;color:var(--muted);">$7,872</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:700;">$11,808</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);">60.0%</td><td style="text-align:right;padding:7px 14px;color:#6ee7b7;">+$964</td></tr>
+              <tr style="background:rgba(255,255,255,0.02);"><td style="padding:7px 14px;">🎪 Events</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:600;">$14,800</td><td style="text-align:right;padding:7px 14px;color:var(--muted);">$10,360</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);font-weight:700;">$4,440</td><td style="text-align:right;padding:7px 14px;color:var(--accent2);">30.0%</td><td style="text-align:right;padding:7px 14px;color:#f87171;">−$1,200</td></tr>
+              <tr style="background:rgba(110,231,183,0.06);border-top:1px solid var(--border);">
+                <td style="padding:8px 14px;font-weight:700;">Total</td>
+                <td style="text-align:right;padding:8px 14px;color:var(--accent2);font-weight:800;">$365,836</td>
+                <td style="text-align:right;padding:8px 14px;color:var(--muted);">$144,856</td>
+                <td style="text-align:right;padding:8px 14px;color:var(--accent2);font-weight:800;">$220,980</td>
+                <td style="text-align:right;padding:8px 14px;color:var(--accent2);font-weight:700;">60.4%</td>
+                <td style="text-align:right;padding:8px 14px;color:#f87171;font-weight:700;">−$3,764</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 6: Root Cause -->
+    <div class="case-card orange">
+      <div class="case-meta">
+        <span class="case-number">Case 06</span>
+        <div class="case-tags">
+          <span class="tag">SQL</span><span class="tag">Shopify Analytics</span><span class="tag">Data Investigation</span><span class="tag">Customer Segmentation</span>
+        </div>
+      </div>
+      <h3>Finding why sales dropped — when nobody else could</h3>
+      <div class="case-problem">
+        <strong>The problem:</strong> Revenue dips, conversion falls, a product underperforms — and nobody can explain it. The usual answer is "we need more data" or "let's wait and see." I approach these problems differently: dig into the numbers until the real cause is found, not just the surface symptom.
+      </div>
+      <div class="case-body">
+        <div class="case-solution">
+          <div class="case-section-title">What I do</div>
+          <ul>
+            <li>Segment customers and orders to isolate exactly where the drop is coming from</li>
+            <li>Compare period-over-period at channel, category, and SKU level — not just totals</li>
+            <li>Cross-reference pricing changes, promotions, stock issues, and external factors</li>
+            <li>Deliver a clear finding: "X dropped because Y, here's what to do"</li>
+            <li>Financial background means I understand P&L impact, not just metric movement</li>
+          </ul>
+        </div>
+        <div>
+          <div class="case-section-title">Why it matters</div>
+          <div class="results">
+            <div class="result-item"><div class="result-value">Root cause</div><div class="result-label">Actionable finding with a clear recommendation</div></div>
+            <div class="result-item"><div class="result-value">Fast</div><div class="result-label">Days, not weeks — before the problem compounds</div></div>
+            <div class="result-item"><div class="result-value">Financial lens</div><div class="result-label">CFM background — findings tied to business impact</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<div class="container">
+  <section id="skills">
+    <div class="section-label">Toolkit</div>
+    <div class="section-title">What I work with</div>
+    <p class="section-sub">I combine data tools with real business context — not just technical output, but decisions you can act on.</p>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">📊</div><h4>Excel & Power Query</h4><p>Automated pipelines, data cleaning, merging multiple sources — the engine behind most reporting workflows.</p></div>
+      <div class="skill-card"><div class="skill-icon">📈</div><h4>Power BI</h4><p>Certified Power BI Data Analyst. Dashboards built around real questions, not just charts that look impressive.</p></div>
+      <div class="skill-card"><div class="skill-icon">🛒</div><h4>Shopify + E-commerce Data</h4><p>Deep familiarity with Shopify's data model — orders, channels, customers, SKUs, discounts.</p></div>
+      <div class="skill-card"><div class="skill-icon">🧮</div><h4>Google Sheets</h4><p>Complex calculators, scenario models, payroll sheets, collaborative trackers — for teams that live in the browser.</p></div>
+      <div class="skill-card"><div class="skill-icon">💼</div><h4>Payroll & HR Sheets</h4><p>Gross-to-net calculation, overtime, tax, deductions, department summaries — fully automated, zero manual errors.</p></div>
+      <div class="skill-card"><div class="skill-icon">🏨</div><h4>Hospitality Finance</h4><p>3 years as Financial Manager in a hotel. RevPAR, ADR, F&B P&L, occupancy analysis — the full picture, not just rooms revenue.</p></div>
+      <div class="skill-card"><div class="skill-icon">💰</div><h4>Financial Background</h4><p>BSc Economics + Certified Financial Manager. Data findings translated into P&L impact, not just numbers on a screen.</p></div>
+    </div>
+  </section>
+</div>
+
+<hr class="divider" />
+
+<!-- CTA -->
+<div class="container">
+  <section id="contact" style="padding-bottom: 90px;">
+    <div class="cta-section">
+      <h2>
+        <span class="en-text">Have a data problem?<br/>I'd love to solve it.</span>
+        <span class="ka-text">გაქვთ მონაცემთა პრობლემა?<br/>მოხარული ვიქნები გადავჭრა.</span>
+      </h2>
+      <p>
+        <span class="en-text">I reply to every message personally. Tell me what's costing you time or causing confusion — I'll give you an honest answer on whether I can help and what it would take.</span>
+        <span class="ka-text">ყოველ შეტყობინებაზე პირადად ვპასუხობ. მომიყევით, რა ართმევთ დროს — გულახდილად გეტყვით, შემიძლია თუ არა დახმარება და რას მოითხოვს ეს.</span>
+      </p>
+      <div class="contact-chips">
+        <a href="mailto:khatia.manvelishvili@iset.ge" class="chip"><span>✉️</span> khatia.manvelishvili@iset.ge</a>
+        <a href="https://linkedin.com/in/khatia-manvelishvili" class="chip" target="_blank"><span>💼</span> LinkedIn</a>
+        <a href="tel:+995598312118" class="chip"><span>📞</span> +995 598 31-21-18</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    Khatia Manvelishvili · Data Analytics Specialist · Tbilisi, Georgia · Available for remote freelance
+  </div>
+</footer>
+
+<script>
+// ─── PIPELINE ANIMATION ───
+const steps = [
+  { box: 'ps0', dot: null,   label: 'Connecting to 5 Shopify stores...' },
+  { box: 'ps1', dot: 'dot0', label: 'Fetching yesterday\'s orders via API...' },
+  { box: 'ps2', dot: 'dot1', label: 'Mapping SKUs to categories, calculating COGS...' },
+  { box: 'ps3', dot: 'dot2', label: 'Building multi-sheet YTD Excel workbook...' },
+  { box: 'ps4', dot: 'dot3', label: 'Sending email with report to all stakeholders...' },
+];
+
+function runPipeline() {
+  const btn = document.getElementById('runBtn');
+  const statusText = document.getElementById('pipelineStatusText');
+  const emailPreview = document.getElementById('emailPreview');
+
+  btn.disabled = true;
+  emailPreview.classList.remove('visible');
+
+  // reset all boxes
+  steps.forEach(s => {
+    const box = document.getElementById(s.box);
+    box.classList.remove('active', 'done');
+    if (s.dot) document.getElementById(s.dot).classList.remove('running');
+  });
+
+  let i = 0;
+  const durations = [800, 1400, 1600, 1400, 1000];
+
+  function nextStep() {
+    if (i >= steps.length) {
+      statusText.innerHTML = '<strong style="color:var(--accent2)">✓ Done.</strong> Report delivered to all stakeholders\' inboxes at 00:15.';
+      emailPreview.classList.add('visible');
+      btn.disabled = false;
+      btn.textContent = '▶ Run Again';
+      return;
+    }
+    const s = steps[i];
+    // activate current box
+    const box = document.getElementById(s.box);
+    box.classList.add('active');
+
+    // start dot on prev arrow
+    if (s.dot) document.getElementById(s.dot).classList.add('running');
+
+    statusText.innerHTML = `<strong>Step ${i+1}/5:</strong> ${s.label}`;
+
+    setTimeout(() => {
+      box.classList.remove('active');
+      box.classList.add('done');
+      if (s.dot) document.getElementById(s.dot).classList.remove('running');
+      i++;
+      nextStep();
+    }, durations[i]);
+  }
+
+  nextStep();
+}
+
+// ─── SHEETS CALCULATOR ───
+const rows = [
+  { capsulePrice: 2.40, cogs: 0.72 },
+  { capsulePrice: 2.67, cogs: 0.68 },
+  { capsulePrice: 1.50, cogs: 0.54 },
+  { capsulePrice: 2.33, cogs: 0.48 },
+  { capsulePrice: 1.83, cogs: 0.46 },
+];
+
+function calcRow(idx) {
+  const r = rows[idx];
+  const disc = parseFloat(document.getElementById('disc' + idx).value) || 0;
+  const baseMargin = ((r.capsulePrice - r.cogs) / r.capsulePrice * 100);
+  const discPrice = r.capsulePrice * (1 - disc / 100);
+  const marginAfter = ((discPrice - r.cogs) / discPrice * 100);
+
+  document.getElementById('bm' + idx).textContent = baseMargin.toFixed(1) + '%';
+  document.getElementById('dp' + idx).textContent = '₾ ' + discPrice.toFixed(2);
+
+  const maCell = document.getElementById('ma' + idx);
+  maCell.textContent = marginAfter.toFixed(1) + '%';
+
+  if (marginAfter < 0) {
+    maCell.className = 'negative';
+    document.getElementById('dp' + idx).className = 'negative';
+  } else {
+    maCell.className = 'formula-cell';
+    document.getElementById('dp' + idx).className = 'formula-cell';
+  }
+}
+
+// init all rows on load
+rows.forEach((_, i) => calcRow(i));
+
+// ─── HOTEL CALCULATOR ───
+function calcHotel() {
+  const rooms = parseFloat(document.getElementById('hRooms').value) || 85;
+  const occ   = parseFloat(document.getElementById('hOcc').value) / 100;
+  const adr   = parseFloat(document.getElementById('hADR').value);
+  const fb    = parseFloat(document.getElementById('hFB').value);
+
+  document.getElementById('hOccVal').textContent = Math.round(occ * 100) + '%';
+  document.getElementById('hADRVal').textContent = '$' + adr;
+  document.getElementById('hFBVal').textContent  = '$' + fb;
+
+  const occupied  = Math.round(rooms * occ);
+  const revpar    = adr * occ;
+  const roomRev   = revpar * rooms * 30;
+  const fbRev     = fb * occupied * 30;
+  const total     = roomRev + fbRev;
+  const costs     = total * 0.62;
+  const nop       = total - costs;
+  const nopMargin = (nop / total * 100).toFixed(1);
+
+  const budgetOcc    = 0.765;
+  const budgetADR    = 148;
+  const budgetRoomRev = budgetADR * budgetOcc * rooms * 30;
+  const budgetFBRev  = 38 * Math.round(rooms * budgetOcc) * 30;
+  const budgetTotal  = budgetRoomRev + budgetFBRev;
+
+  const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+  document.getElementById('hRoomsOcc').textContent  = occupied;
+  document.getElementById('hRoomsOccV').textContent = (occupied - Math.round(rooms * budgetOcc)) >= 0
+    ? '+' + (occupied - Math.round(rooms * budgetOcc)) : (occupied - Math.round(rooms * budgetOcc));
+  document.getElementById('hRoomsOccV').style.color = occupied >= Math.round(rooms * budgetOcc) ? '#6ee7b7' : '#f87171';
+
+  document.getElementById('hRevPAR').textContent  = '$' + revpar.toFixed(2);
+  const revparBudget = budgetADR * budgetOcc;
+  const revparDiff   = revpar - revparBudget;
+  document.getElementById('hRevPARV').textContent = (revparDiff >= 0 ? '+' : '') + '$' + revparDiff.toFixed(2);
+  document.getElementById('hRevPARV').style.color = revparDiff >= 0 ? '#6ee7b7' : '#f87171';
+
+  document.getElementById('hRoomRev').textContent = fmt(roomRev);
+  const roomDiff = roomRev - budgetRoomRev;
+  document.getElementById('hRoomRevV').textContent = (roomDiff >= 0 ? '+' : '') + fmt(Math.abs(roomDiff));
+  document.getElementById('hRoomRevV').style.color = roomDiff >= 0 ? '#6ee7b7' : '#f87171';
+
+  document.getElementById('hFBRev').textContent = fmt(fbRev);
+  const fbDiff = fbRev - budgetFBRev;
+  document.getElementById('hFBRevV').textContent = (fbDiff >= 0 ? '+' : '') + fmt(Math.abs(fbDiff));
+  document.getElementById('hFBRevV').style.color = fbDiff >= 0 ? '#6ee7b7' : '#f87171';
+
+  document.getElementById('hTotal').textContent = fmt(total);
+  const totalDiff = total - budgetTotal;
+  document.getElementById('hTotalV').textContent = (totalDiff >= 0 ? '+' : '') + fmt(Math.abs(totalDiff));
+  document.getElementById('hTotalV').style.color = totalDiff >= 0 ? '#6ee7b7' : '#f87171';
+
+  document.getElementById('hCosts').textContent = fmt(costs);
+  document.getElementById('hNOP').textContent   = fmt(nop);
+  document.getElementById('hNOPM').textContent  = nopMargin + '%';
+  document.getElementById('hNOPM').style.color  = nop > 0 ? '#6ee7b7' : '#f87171';
+}
+calcHotel();
+
+// ─── LANGUAGE SWITCHER ───
+let currentLang = 'en';
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ka' : 'en';
+  document.body.classList.toggle('ka', currentLang === 'ka');
+  document.getElementById('langActive').textContent = currentLang === 'en' ? 'EN' : 'ქა';
+  document.getElementById('langOther').textContent  = currentLang === 'en' ? 'ქა' : 'EN';
+}
+
+// ─── BAR CHART ───
+(function buildBars() {
+  const actuals = [18400, 21600, 19700, 23200, 22100, 25800, 20900, 24300, 27500, 22900, 28100, 24600, 29400, 26200];
+  const budget  = [21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000];
+  const labels  = ['8','9','10','11','12','13','14','15','16','17','18','19','20','21'];
+  const max = Math.max(...actuals, ...budget);
+  const container = document.getElementById('barChart');
+  if (!container) return;
+
+  actuals.forEach((a, i) => {
+    const group = document.createElement('div');
+    group.className = 'bar-group';
+    const wrap = document.createElement('div');
+    wrap.className = 'bar-wrap';
+    const bA = document.createElement('div');
+    bA.className = 'bar actual';
+    bA.style.height = (a / max * 72) + 'px';
+    const bB = document.createElement('div');
+    bB.className = 'bar budget';
+    bB.style.height = (budget[i] / max * 72) + 'px';
+    wrap.appendChild(bA);
+    wrap.appendChild(bB);
+    const lbl = document.createElement('div');
+    lbl.className = 'bar-label';
+    lbl.textContent = labels[i];
+    group.appendChild(wrap);
+    group.appendChild(lbl);
+    container.appendChild(group);
+  });
+})();
+</script>
+</body>
+</html>
